@@ -1,0 +1,78 @@
+﻿@model IEnumerable<DSW1_T1_LeonardoDorregaray.Models.VentasAnio>
+
+@{
+    ViewData["Titulo"] = "Ventas";
+}
+<h1>VentasPorAnio</h1>
+<form asp-action="VentasPorAnio" asp-controller="Ventas">
+    <span>Año de venta</span>
+    @Html.TextBox("year", (object)ViewBag.year, new { type = "number" })
+    <button>Buscar</button>
+</form>
+<br />
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.num_venta)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.fec_venta)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.nom_cliente)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.nom_venta)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.tot_venta)
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.num_venta)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.fec_venta)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.nom_cliente)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.nom_venta)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.tot_venta)
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (ViewBag.hayDatos)
+{
+    <div>
+        @if (ViewBag.pagina > 1)
+        {
+            <a asp-action="VentasPorAnio"
+               asp-route-year="@ViewBag.year"
+               asp-route-pagina="@(ViewBag.pagina - 1)">Anterior</a>
+        }
+
+        <span>
+            Página @ViewBag.pagina de @ViewBag.totalPaginas
+        </span>
+
+        @if (ViewBag.pagina < ViewBag.totalPaginas)
+        {
+            <a asp-action="VentasPorAnio"
+               asp-route-year="@ViewBag.year"
+               asp-route-pagina="@(ViewBag.pagina + 1)">Siguiente</a>
+        }
+    </div>
+}

@@ -1,0 +1,70 @@
+﻿@model IEnumerable<DSW1_T1_LeonardoDorregaray.Models.Articulo>
+
+@{
+    ViewData["Title"] = "Listar";
+}
+
+<h1>Listar</h1>
+
+<p>
+
+    <a asp-action="Agregar">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.cod_art)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.nom_art)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.uni_med)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.pre_art)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.stk_art)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.nom_cat)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null)
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.cod_art)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.nom_art)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.uni_med)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.pre_art)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.stk_art)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.nom_cat)
+                    </td>
+                    <td>
+                        @Html.ActionLink("Edit", "Edit", new { id = item.cod_art }) |
+                        @Html.ActionLink("Details", "Details", new { id = item.cod_art }) |
+                        @Html.ActionLink("Delete", "Delete", new { id = item.cod_art })
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

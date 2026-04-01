@@ -1,0 +1,77 @@
+﻿@model DSW1_T1_LeonardoDorregaray.Models.Articulo
+
+@{
+    ViewData["Title"] = "Agregar";
+}
+
+<h1>Agregar</h1>
+
+<h4>Articulo</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Agregar">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            @if (ViewBag.Mensaje != null)
+            {
+                <div class="alert alert-info py-2">@ViewBag.Mensaje</div>
+            }
+
+            <div class="form-group">
+                <label asp-for="cod_art" class="control-label"></label>
+                <input asp-for="cod_art" class="form-control" />
+                <span asp-validation-for="cod_art" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="nom_art" class="control-label"></label>
+                <input asp-for="nom_art" class="form-control" />
+                <span asp-validation-for="nom_art" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="uni_med" class="control-label"></label>
+                <input asp-for="uni_med" class="form-control" />
+                <span asp-validation-for="uni_med" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="pre_art" class="control-label"></label>
+                <input asp-for="pre_art" class="form-control" type="text" />
+                <span asp-validation-for="pre_art" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="stk_art" class="control-label"></label>
+                <input asp-for="stk_art" class="form-control" />
+                <span asp-validation-for="stk_art" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="cod_cat" class="control-label"></label>
+                <select asp-for="cod_cat" class="form-control"
+                        asp-items="@(new SelectList(ViewBag.Categorias, "cod_cat", "nom_cat"))">
+                    <option value="">-- Seleccione Categoría --</option>
+                </select>
+                <span asp-validation-for="cod_cat" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-2">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Listar">Back to List</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    
+    <script>
+        $.validator.methods.number = function(value, element) {
+            return this.optional(element) || /^-?(?:\d+|\d{1,3}(?:[\s,]\d{3})+)(?:[.,]\d+)?$/.test(value);
+        }
+    </script>
+}
